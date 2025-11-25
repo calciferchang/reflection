@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>be still for the mirror</title>
+		<style>
+			body {
+				font-family: monospace;
+				background: #1a1a1a;
+				color: #fff;
+				justify-content: center;
+				align-items: center;
+				height: 100%;
+			}
+			body:last-child {
+				margin-bottom:120px;
+			}
+			span {
+				padding-left: 2em;
+				padding-top: 0.5em;
+				display: inline-block;
+			}
+			
+			@media (min-width: 1280px) {
+				body{max-width: unset;}
+				p,div,blockquote,section,hr,header,footer,ol,ul{max-width: 650px;}
+			}
+		</style>
+	</head>
+	<body>
+		<p>looking at myself in the mirror</p>
+		<p>i wonder who i am</p>
+		<p>i wonder what it means to recognize myself. if i look in the mirror within my bedroom, am i looking at the same person strangers do? my friends do?</p>
+		<p>i contemplate if i have failed</p>
+		<p>i wonder if i even know what that would mean</p>
+		<p>i look at my hands, look at my work, and wonder if it is wrong for me to associate the worth of one with the other.</p>
+		<p>i think about what i write, i wonder what i should write, what i do write, who will receive it and in what form they will.</p>
+		<p>i wonder what it means to be vulnerable with others. i am afraid of it, yet i desire it and am fascinated by it. i think about the mistakes i've made in the past and how i can learn from them.</p>
+		<p>i think of myself as a highly flawed and incomplete person. i work in the fear that i am incomplete and with the goal of finding oneness with myself.</p>
+		<p>when i look at others, i recognize that it is likely that they too must feel incomplete, that it is human to envy, to seek growth and completion of ourselves, yet i wonder if they feel as starved of it as i do. <span>i wonder if that hunger they feel is a pang, if it simply serves to tell them to find that sustenance, or does it consume them as it does me?</span></p>
+		<p>when i cry, when i've let my hunger consume and eat away from my mind, i wonder what others see. i wonder what others see because i cannot recognize what i am looking at.</p>
+		<p>i've found i don't know what it means to be comfortable. to be relaxed.</p>
+		<p>
+			when i am idle, i am anxious.
+		</p>
+		<p>
+			when i am anxious, i am calm, because it is familiar.
+		</p>
+		<p>
+			and when i am calm, i fear i am idle
+		</p>
+
+		<p>so i get up again.</p>
+		<script>
+
+			let positioning = {
+				width: 360,
+				gap: 80
+				};
+				let paragraphs = document.querySelectorAll("p");
+				let reflections = []; // Store reflections
+				
+				paragraphs.forEach((paragraph) => {
+					paragraph.style.maxWidth = positioning.width + "px";
+					paragraph.style.marginBottom = positioning.gap + "px";
+					let pos = {
+						x: Math.floor(Math.random() * (Math.min(800, window.innerWidth) - positioning.width)),
+						y: Math.floor(Math.random() * positioning.gap + 20)
+						};
+						if (pos.x < 0){pos.x = 0;}
+						paragraph.style.transform = `translate(${pos.x}px,${pos.y}px)`;
+						
+						let reflection = paragraph.cloneNode(true);
+						reflection.style.position = "absolute";
+						reflection.style.transform = `translate(${pos.x}px,0px) scaleX(-1)`;
+						reflection.style.opacity = "0.3";
+						reflection.style.filter = "blur(1px)";
+						paragraph.parentNode.insertBefore(reflection, paragraph.nextSibling);
+						reflections.push(reflection); // Add to array
+						});
+		</script>
+	</body>
+</html>
